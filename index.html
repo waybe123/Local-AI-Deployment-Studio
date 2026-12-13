@@ -14,7 +14,7 @@ async function post(p,d={}){let r=await fetch('/'+p,{method:'POST',headers:{Auth
 async function quit(){await post('quit');document.body.innerHTML='<main><h1>Studio closed</h1>You can close this tab.</main>'}
 function file(n,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s]));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function go(i){page=i;document.querySelector('h1').textContent=pages[i];document.querySelector('nav').innerHTML=pages.map((p,j)=>'<button class="'+(i===j?'on':'')+'" onclick="go('+j+')"><span>'+String(j+1).padStart(2,'0')+'</span>'+p+'</button>').join('');render()}
-function line(a,color='#56e3bd'){let max=Math.max(1,...a),pts=a.map((v,i)=>[i*500/Math.max(1,a.length-1),125-v*115/max].join(',')).join(' ');return '<svg viewBox="0 0 500 140"><path d="M0 10H500M0 48H500M0 86H500M0 125H500" stroke="#27374b"/><polygon points="0,125 '+pts+' 500,125" fill="'+color+'" opacity=".07"/><polyline points="'+pts+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></svg><small>Peak '+max.toFixed(2)+' · oldest to newest</small>'}
+function line(a,color='#56e3bd'){if(!a.length)return '<small>Waiting for samples</small>';let peak=Math.max(...a),max=peak||1,pts=a.map((v,i)=>[i*500/Math.max(1,a.length-1),125-v*115/max].join(',')).join(' ');return '<svg viewBox="0 0 500 140"><path d="M0 10H500M0 48H500M0 86H500M0 125H500" stroke="#27374b"/><polygon points="0,125 '+pts+' 500,125" fill="'+color+'" opacity=".07"/><polyline points="'+pts+'" stroke="'+color+'" stroke-width="2.5" fill="none"/></svg><small>Peak '+peak.toFixed(2)+' · oldest to newest</small>'}
 const pages=['Dashboard','Model Library','Deployments','API Playground','Request Monitor','Load Testing','Deployment Profiles','Logs','Settings'],profiles={'Low Memory':[0,1,64,1024],'Balanced':[99,2,256,2048],'High Throughput':[99,4,512,2048],'Low Latency':[99,1,256,2048]}
 let historyR=[],gpu=[],defaults={name:'demo',port:18481,context:2048,layers:99,threads:4,batch:256,parallel:2,timeout:60,tokens:256,temperature:.2,queue:8,rpm:120},names=['Deployment name','API port','Context per slot','GPU layers (0 = CPU)','CPU threads','Batch size','Parallel slots','Deadline · seconds','Max output tokens','Temperature','Queue capacity','Requests / minute']
 async function act(p,d){await post(p,d);await refresh();render();toast('Operation accepted')}
@@ -58,3 +58,4 @@ out.innerHTML=line(rows.map(r=>r[1]))+pre(result.summary)+button('JSON',"file('t
 async function tick(){await refresh();historyR.push(S.metrics.rps);if(S.hardware.util!=null)gpu.push(S.hardware.util);if(historyR.length>60)historyR.shift();if(gpu.length>60)gpu.shift();if([0,4,7].includes(page))render()}
 refresh().then(()=>{go(0);setInterval(tick,1500)})
 </script></html>
+

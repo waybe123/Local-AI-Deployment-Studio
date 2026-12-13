@@ -1,0 +1,344 @@
+[
+  {
+    "profile": "Low Memory",
+    "clients": 1,
+    "loadSeconds": 1.437,
+    "engine": [
+      "offloaded 0/31 layers to GPU",
+      "CPU_Mapped model buffer size =    36.12 MiB",
+      "CPU_Mapped model buffer size =     1.74 MiB"
+    ],
+    "rps": 9.05500701795334,
+    "tokensPerSecond": 108.66008421544008,
+    "p50": 108.34,
+    "p95": 129.76,
+    "errors": 0,
+    "rows": [
+      [
+        200,
+        97.61,
+        12
+      ],
+      [
+        200,
+        115.29,
+        12
+      ],
+      [
+        200,
+        110.09,
+        12
+      ],
+      [
+        200,
+        109.28,
+        12
+      ],
+      [
+        200,
+        105.41,
+        12
+      ],
+      [
+        200,
+        107.4,
+        12
+      ],
+      [
+        200,
+        106.53,
+        12
+      ],
+      [
+        200,
+        129.76,
+        12
+      ]
+    ]
+  },
+  {
+    "profile": "Balanced",
+    "clients": 1,
+    "loadSeconds": 0.718,
+    "engine": [
+      "using device Vulkan0",
+      "offloaded 31/31 layers to GPU",
+      "CPU_Mapped model buffer size =    28.69 MiB"
+    ],
+    "rps": 14.557849893628983,
+    "tokensPerSecond": 174.6941987235478,
+    "p50": 69.27000000000001,
+    "p95": 80.46,
+    "errors": 0,
+    "rows": [
+      [
+        200,
+        78.28,
+        12
+      ],
+      [
+        200,
+        60.8,
+        12
+      ],
+      [
+        200,
+        49.28,
+        12
+      ],
+      [
+        200,
+        64.03,
+        12
+      ],
+      [
+        200,
+        74.51,
+        12
+      ],
+      [
+        200,
+        63.49,
+        12
+      ],
+      [
+        200,
+        76.7,
+        12
+      ],
+      [
+        200,
+        80.46,
+        12
+      ]
+    ]
+  },
+  {
+    "profile": "Balanced",
+    "clients": 2,
+    "loadSeconds": 0.718,
+    "engine": [
+      "using device Vulkan0",
+      "offloaded 31/31 layers to GPU",
+      "CPU_Mapped model buffer size =    28.69 MiB"
+    ],
+    "rps": 23.723990356995845,
+    "tokensPerSecond": 284.68788428395015,
+    "p50": 77.48,
+    "p95": 107.85,
+    "errors": 0,
+    "rows": [
+      [
+        200,
+        73.59,
+        12
+      ],
+      [
+        200,
+        107.85,
+        12
+      ],
+      [
+        200,
+        93.85,
+        12
+      ],
+      [
+        200,
+        82.36,
+        12
+      ],
+      [
+        200,
+        72.9,
+        12
+      ],
+      [
+        200,
+        76.12,
+        12
+      ],
+      [
+        200,
+        78.84,
+        12
+      ],
+      [
+        200,
+        69.35,
+        12
+      ]
+    ]
+  },
+  {
+    "profile": "Balanced",
+    "clients": 4,
+    "loadSeconds": 0.718,
+    "engine": [
+      "using device Vulkan0",
+      "offloaded 31/31 layers to GPU",
+      "CPU_Mapped model buffer size =    28.69 MiB"
+    ],
+    "rps": 29.412370259594883,
+    "tokensPerSecond": 352.9484431151386,
+    "p50": 96.44,
+    "p95": 149.84,
+    "errors": 0,
+    "rows": [
+      [
+        200,
+        95.91,
+        12
+      ],
+      [
+        200,
+        149.84,
+        12
+      ],
+      [
+        200,
+        96.02,
+        12
+      ],
+      [
+        200,
+        115.75,
+        12
+      ],
+      [
+        200,
+        109.24,
+        12
+      ],
+      [
+        200,
+        96.86,
+        12
+      ],
+      [
+        200,
+        88.2,
+        12
+      ],
+      [
+        200,
+        89.24,
+        12
+      ]
+    ]
+  },
+  {
+    "profile": "High Throughput",
+    "clients": 1,
+    "loadSeconds": 0.938,
+    "engine": [
+      "using device Vulkan0",
+      "offloaded 31/31 layers to GPU",
+      "CPU_Mapped model buffer size =    28.69 MiB"
+    ],
+    "rps": 12.097912640380512,
+    "tokensPerSecond": 145.17495168456617,
+    "p50": 79.69,
+    "p95": 94.94,
+    "errors": 0,
+    "rows": [
+      [
+        200,
+        80.07,
+        12
+      ],
+      [
+        200,
+        78.89,
+        12
+      ],
+      [
+        200,
+        91.82,
+        12
+      ],
+      [
+        200,
+        77.42,
+        12
+      ],
+      [
+        200,
+        79.58,
+        12
+      ],
+      [
+        200,
+        79.8,
+        12
+      ],
+      [
+        200,
+        77.89,
+        12
+      ],
+      [
+        200,
+        94.94,
+        12
+      ]
+    ]
+  },
+  {
+    "profile": "Low Latency",
+    "clients": 1,
+    "loadSeconds": 0.703,
+    "engine": [
+      "using device Vulkan0",
+      "offloaded 31/31 layers to GPU",
+      "CPU_Mapped model buffer size =    28.69 MiB"
+    ],
+    "rps": 12.475793061994532,
+    "tokensPerSecond": 149.7095167439344,
+    "p50": 78.05000000000001,
+    "p95": 95.77,
+    "errors": 0,
+    "rows": [
+      [
+        200,
+        81.06,
+        12
+      ],
+      [
+        200,
+        76.26,
+        12
+      ],
+      [
+        200,
+        78.49,
+        12
+      ],
+      [
+        200,
+        76.86,
+        12
+      ],
+      [
+        200,
+        78.26,
+        12
+      ],
+      [
+        200,
+        77.84,
+        12
+      ],
+      [
+        200,
+        95.77,
+        12
+      ],
+      [
+        200,
+        75.87,
+        12
+      ]
+    ]
+  }
+]
