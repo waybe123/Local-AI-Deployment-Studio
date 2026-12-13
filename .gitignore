@@ -1,0 +1,7 @@
+dist/
+*.zip
+__pycache__/
+*.exe
+*.gguf
+*.db
+.env
